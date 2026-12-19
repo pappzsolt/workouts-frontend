@@ -3,7 +3,7 @@ import { test, expect, type Page, type Locator } from '@playwright/test';
 
 async function expectHistoryRow(history: Locator, setNumber: number, weight: string, repetitions: string) {
   const row = history.getByRole('row').filter({
-    has: history.getByRole('rowheader', { name: `${setNumber}.`, exact: true }),
+    has: history.page().getByRole('rowheader', { name: `${setNumber}.`, exact: true }),
   });
   await expect(row).toHaveCount(1);
   await expect(row.getByRole('cell')).toHaveText([weight, repetitions]);
