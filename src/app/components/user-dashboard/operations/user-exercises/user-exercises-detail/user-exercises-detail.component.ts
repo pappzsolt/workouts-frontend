@@ -165,6 +165,12 @@ export class UserExerciseDetailComponent implements OnInit, OnDestroy {
     return this.workoutExercise?.userWorkoutExerciseSets?.length ?? 0;
   }
 
+  get prescribedTotalRepetitions(): number | null {
+    const sets = this.workoutExercise?.userWorkoutExerciseSets ?? [];
+    if (!sets.length || sets.some(set => set.targetRepetitions == null)) return null;
+    return sets.reduce((total, set) => total + Number(set.targetRepetitions), 0);
+  }
+
   get prescribedRepetitions(): string {
     const repetitions = this.workoutExercise?.userWorkoutExerciseSets
       ?.map(set => set.targetRepetitions ?? '-');
