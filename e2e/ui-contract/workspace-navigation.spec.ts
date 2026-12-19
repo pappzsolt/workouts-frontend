@@ -194,7 +194,7 @@ for (const width of [375, 768, 1024, 1440]) {
     const targetReps = table.getByRole('spinbutton').first();
     await targetReps.fill('0');
     await expect(targetReps).toHaveAttribute('aria-invalid', 'true');
-    await expect(targetReps).toHaveAccessibleDescription(/Adj meg legalább 1 egész ismétlést\./);
+    await expect(targetReps).toHaveAccessibleDescription('Az ismétlésszám 1 és 200 közötti egész szám lehet.');
     await targetReps.fill('8');
     await expect(targetReps).not.toHaveAttribute('aria-invalid', 'true');
     expect(api.writes()).toEqual([]);

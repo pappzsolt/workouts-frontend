@@ -32,7 +32,7 @@ for (const target of ['en', 'de'] as const) {
 test('workout drafts: pending language load blocks saving old text and saves the loaded language exactly', async ({ page, workoutApi, api }) => {
   await page.goto('/coach/workouts/30/edit');
   await expect(save(page)).toBeEnabled();
-  await editor(page).locator('#workoutName').fill('Magyar piszkozat');
+  await expect(editor(page).locator('#workoutName')).toHaveValue(workoutApi.texts.hu.name);
   const gate = workoutApi.hold('GET', 'en');
   await language(page).selectOption('en');
   await gate.requested;
@@ -169,4 +169,38 @@ test('workout drafts: an old save response cannot redirect after changing langua
   await expect(page).toHaveURL(/\/coach\/workouts\/30\/edit$/);
   await expect(editor(page).locator('#workoutName')).toHaveValue('English workout');
   expect(api.writes('/api/workouts/30')).toHaveLength(1);
+});
+
+test('workout drafts: keep Hungarian edits after saving English and leave only after both saves', async ({ page, workoutApi, api }) => {
+  await page.goto('/coach/workouts/30/edit');
+  const name = editor(page).locator('#workoutName');
+  await expect(name).toHaveValue(workoutApi.texts.hu.name);
+  await name.fill('Magyar piszkozat');
+  const gate = workoutApi.hold('GET', 'en');
+  await language(page).selectOption('en');
+  await gate.requested;
+  await expect(save(page)).toBeDisabled();
+  await expect(name).toBeDisabled();
+  expect(api.writes()).toEqual([]);
+  gate.release();
+  await expect(name).toHaveValue('English workout');
+  await save(page).click();
+  await expect(editor(page).locator('app-message').first()).toBeVisible();
+  await expect(save(page)).toBeEnabled();
+  await page.clock.runFor(1600);
+  await expect(page).toHaveURL(/\/coach\/workouts\/30\/edit$/);
+  const writes = () => api.writes('/api/workouts/30');
+  expect(writes()).toHaveLength(1);
+  expect(writes()[0].query.get('language')).toBe('en');
+  expect(writes()[0].body).toEqual({ id: 30, name: 'English workout', description: 'English description',
+    workoutDate: TODAY, durationMinutes: 40, intensityLevel: 'LOW', dayIndex: 2, done: true });
+  await language(page).selectOption('hu');
+  await expect(name).toHaveValue('Magyar piszkozat');
+  await save(page).click();
+  await expect.poll(() => writes().length).toBe(2);
+  await expect(save(page)).toBeEnabled();
+  expect(writes()[1].query.get('language')).toBe('hu');
+  expect(writes()[1].body).toMatchObject({ name: 'Magyar piszkozat' });
+  await page.clock.runFor(1600);
+  await expect(page).toHaveURL(/\/coach\/workouts$/);
 });

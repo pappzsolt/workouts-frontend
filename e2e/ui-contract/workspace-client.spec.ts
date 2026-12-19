@@ -58,7 +58,11 @@ for (const [field, value] of [['tr', '0'], ['tr', '1.5'], ['tr', ''], ['tw', '-1
       await expect(save(page)).toBeDisabled(); expect(api.writes()).toEqual([]); return;
     }
     await save(page).click();
-    await expect(root(page).locator('app-message[role=status]')).toContainText('Ellenőrizd a piros sorokat'); expect(api.writes()).toEqual([]);
+    await expect(input(page, field)).toHaveAttribute('aria-invalid', 'true');
+    await expect(root(page).locator('app-message[role=status]')).toContainText(
+      'Ellenőrizd a hibás sorokat: az ismétlésszám 1–200, a súly 0–9999,99 kg, a pihenőidő 0–3600 másodperc, az RPE 0–10 lehet. A tervezett ismétlésszám kötelező.',
+    );
+    expect(api.writes()).toEqual([]);
   });
 }
 test('client: fill-down skips completed rows; discard restores originals', async ({ page, api }) => {
