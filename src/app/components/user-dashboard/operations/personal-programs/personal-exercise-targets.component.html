@@ -74,7 +74,7 @@
                 appInput="compact"
                 type="number"
                 min="0"
-                max="9999.99"
+                [max]="limits.maxWeightKg"
                 step="0.01"
                 [(ngModel)]="row.targetWeightKg"
                 [ngModelOptions]="standalone"

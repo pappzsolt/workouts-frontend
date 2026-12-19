@@ -4,6 +4,7 @@ import type {
   PersonalSetTarget,
 } from '../../../../models/personal-program.model';
 import { WORKOUT_PRESCRIPTION_LIMITS as limits } from '../../../../models/workout-prescription-limits';
+import { validSetWeight, validSetRpe } from '../../../../models/workout-set-validation';
 
 export function initialSetTargets(exercise: PersonalProgramExercise): PersonalSetTarget[] {
   return Array.from({ length: exercise.sets }, () => ({
@@ -51,18 +52,8 @@ export function validPersonalPrescriptions(program: PersonalProgramRequest): boo
                 (target) =>
                   integer(target.targetRepetitions, 1, limits.maxRepetitions) &&
                   integer(target.restSeconds, 0, limits.maxRestSeconds) &&
-                  (target.targetWeightKg == null ||
-                    (Number.isFinite(target.targetWeightKg) &&
-                      target.targetWeightKg >= 0 &&
-                      target.targetWeightKg <= 9999.99 &&
-                      Math.abs(
-                        target.targetWeightKg * 100 - Math.round(target.targetWeightKg * 100),
-                      ) < 1e-7)) &&
-                  (target.targetRpe == null ||
-                    (Number.isFinite(target.targetRpe) &&
-                      target.targetRpe >= 0 &&
-                      target.targetRpe <= 10 &&
-                      Number.isInteger(target.targetRpe * 2))) &&
+                  (target.targetWeightKg == null || validSetWeight(target.targetWeightKg)) &&
+                  (target.targetRpe == null || validSetRpe(target.targetRpe)) &&
                   (target.notes?.length ?? 0) <= 255,
               )))
         );

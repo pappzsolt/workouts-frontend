@@ -106,6 +106,34 @@ describe('Exercise set save queue', () => {
     expect(effects.clearMessage).not.toHaveBeenCalled();
   });
 
+  it('blocks overflowing model values before automatic or explicit saves and before changing completion', () => {
+    for (const [invalid, key] of [
+      [{ actualRepetitions: 201 }, 'workoutSetValidation.repetitions'],
+      [{ actualWeightKg: 9999.995 }, 'workoutSetValidation.weight'],
+      [{ rir: 11 }, 'workoutSetValidation.rir'],
+      [{ actualRpe: 7.25 }, 'workoutSetValidation.rpe'],
+    ] as const) {
+      const draft = { ...set, ...invalid };
+      saves.createRequest(draft, false).subscribe();
+      saves.createRequest(draft, true, true).subscribe();
+      expect(draft.completed).toBeFalse();
+      expect(effects.showError).toHaveBeenCalledWith(key);
+    }
+    expect(update).not.toHaveBeenCalled();
+  });
+
+  it('does not resend an unchanged legacy invalid row when navigating', () => {
+    set.actualRepetitions = 91883;
+    saves.restoreFailedEdits(30, context.workoutExercise!);
+    const paginate = jasmine.createSpy('paginate');
+    saves.saveBeforeNavigation(set).subscribe(paginate);
+    expect(paginate).toHaveBeenCalledTimes(1);
+    expect(update).not.toHaveBeenCalled();
+    saves.createRequest(set, true, true).subscribe();
+    expect(update).not.toHaveBeenCalled();
+    expect(set.completed).toBeFalse();
+  });
+
   it('keeps silent blur feedback stable even when the server returns a success message', () => {
     saves.createRequest(set, false).subscribe();
     expect(effects.clearMessage).not.toHaveBeenCalled();

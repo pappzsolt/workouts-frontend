@@ -1,3 +1,4 @@
+import { validSetRepetitions, validSetRest, validSetWeight, validSetRpe } from '../../../models/workout-set-validation';
 import { addDays, calendarDaysBetween, fromIsoDate, toIsoDate } from '../../../shared/local-date';
 import type {
   ClientProgramRow,
@@ -230,7 +231,7 @@ export type NumericSetField =
 function parseSetField(field: NumericSetField, value: number | string | null | undefined): number | null | undefined {
   if (field === 'targetRpe') {
     const rpe = toNumber(value ?? null);
-    return rpe !== null && rpe !== undefined && (rpe < 0 || rpe > 10 || !Number.isInteger(rpe * 2))
+    return rpe !== null && rpe !== undefined && !validSetRpe(rpe)
       ? undefined : rpe;
   }
   if (value === undefined) return undefined;
@@ -239,7 +240,11 @@ function parseSetField(field: NumericSetField, value: number | string | null | u
     ? toInt(value)
     : toNumber(value);
   if (parsed === null) return field === 'targetRepetitions' ? undefined : null;
-  return parsed !== undefined && parsed < (repetitions ? 1 : 0) ? undefined : parsed;
+  if (parsed === undefined) return undefined;
+  const valid = repetitions ? validSetRepetitions(parsed)
+    : field === 'restSeconds' ? validSetRest(parsed)
+    : validSetWeight(parsed);
+  return valid ? parsed : undefined;
 }
 
 export function isSetFieldInvalid(row: EditableSet, field: NumericSetField): boolean {
@@ -269,10 +274,11 @@ export function setValues(row: EditableSet): ClientSetValues | null {
   };
 }
 
-/** Eltér-e a sor a mentett állapottól (érvénytelen sor is módosításnak számít). */
+/** Eltér-e a sor a mentett állapottól (az érintetlen régi adatok nem számítanak módosításnak). */
 export function isSetChanged(row: EditableSet): boolean {
   const now = setValues(row);
-  if (!now) return true;
+  // Historical out-of-range values are displayed as invalid but do not make an untouched row dirty.
+  if (!now) return editableSetFields.some(field => (row[field] ?? null) !== (row.original[field] ?? null));
   const o = row.original;
   return (
     (now.targetRpe ?? null) !== (o.targetRpe ?? null) ||

@@ -1,3 +1,5 @@
+import { WORKOUT_PRESCRIPTION_LIMITS } from '../../../../../models/workout-prescription-limits';
+import { actualSetValueError } from '../../../../../models/workout-set-validation';
 import { createInputValidationGuard } from '../../../../shared/components/form-controls/app-input.directive';
 import { errorMessage, responseMessage } from '../../../../../models/backend-dto/common/api-response-message';
 import type { ApiResponse } from '../../../../../models/backend-dto/common/api-response';
@@ -53,6 +55,7 @@ import { exerciseImageSources, markExerciseImageBroken } from '../../../../../co
   templateUrl: './user-exercises-detail.component.html',
 })
 export class UserExerciseDetailComponent implements OnInit, OnDestroy {
+  readonly limits = WORKOUT_PRESCRIPTION_LIMITS;
   private readonly validateInputs = createInputValidationGuard();
 
   private readonly destroy$ = new Subject<void>();
@@ -347,10 +350,9 @@ export class UserExerciseDetailComponent implements OnInit, OnDestroy {
     const ready = sets.every(set => {
       return set.completed === true
         && this.setSaves.isSettled(this.userWorkoutId, set.id)
-        && typeof set.actualRepetitions === 'number' && Number.isInteger(set.actualRepetitions) && set.actualRepetitions >= 1
-        && typeof set.actualWeightKg === 'number' && Number.isFinite(set.actualWeightKg) && set.actualWeightKg >= 0
-        && (set.actualRpe == null || (Number.isFinite(set.actualRpe) && set.actualRpe >= 0 && set.actualRpe <= 10))
-        && (set.rir == null || (Number.isInteger(set.rir) && set.rir >= 0));
+        && set.actualRepetitions != null
+        && set.actualWeightKg != null
+        && actualSetValueError(set) === null;
     });
     if (!ready) return;
     const exercises = this.workout?.exercises ?? [];

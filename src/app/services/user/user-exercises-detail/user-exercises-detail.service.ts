@@ -1,7 +1,8 @@
 import type { PreviousExercisePerformance } from '../../../models/previous-exercise-performance.model';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { actualSetValueError } from '../../../models/workout-set-validation';
 
 import { API_ENDPOINTS } from '../../../api-endpoints';
 
@@ -73,6 +74,8 @@ export class UserExerciseDetailService {
     actualRpe?: number | null,
     rir?: number | null,
   ): Observable<ApiResponse<void>> {
+    const valueError = actualSetValueError({ actualRepetitions, actualWeightKg, actualRpe, rir });
+    if (valueError) return throwError(() => new Error(valueError));
     return this.http.patch<ApiResponse<void>>(API_ENDPOINTS.exerciseSetCompleted, {
       userWorkoutId,
       programId,

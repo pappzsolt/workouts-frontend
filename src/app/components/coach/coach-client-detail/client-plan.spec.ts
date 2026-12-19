@@ -1,4 +1,4 @@
-import { buildWeeks, type ClientWorkoutEntry } from './client-plan';
+import { buildWeeks, type ClientWorkoutEntry, type EditableSet, isSetChanged, isSetFieldInvalid, setValues } from './client-plan';
 
 const workout = (date: string | null): ClientWorkoutEntry => ({
   userWorkoutId: 1, workoutId: 1, name: 'Workout', date, dayIndex: 1,
@@ -59,5 +59,35 @@ describe('Client program seven-day weeks', () => {
     const weeks = buildWeeks([workout('2026-07-31'), workout('2026-08-01')], '2026-08-01');
     expect(weeks.map(week => week.label)).toEqual(['0', '1']);
     expect(weeks.map(week => week.from)).toEqual(['2026-07-25', '2026-08-01']);
+  });
+});
+
+describe('Coach execution set numeric fields', () => {
+  const values = { targetRepetitions: 10, targetWeightKg: 80, actualRepetitions: 10,
+    actualWeightKg: 80, restSeconds: 60, targetRpe: 7.5, completed: false, notes: null };
+  const draft = (): EditableSet => ({ ...values, id: 1, setNumber: 1, original: { ...values } });
+
+  it('accepts maximum repetitions, weight and rest', () => {
+    expect(setValues({ ...draft(), targetRepetitions: 200, actualRepetitions: 200,
+      targetWeightKg: 9999.99, actualWeightKg: 9999.99, restSeconds: 3600 })).not.toBeNull();
+  });
+
+  it('marks each invalid field and blocks the complete payload', () => {
+    for (const [field, value] of [
+      ['targetRepetitions', 201], ['actualRepetitions', 201], ['targetWeightKg', 10000],
+      ['actualWeightKg', 9999.995], ['restSeconds', 3601],
+    ] as const) {
+      const row = { ...draft(), [field]: value };
+      expect(isSetFieldInvalid(row, field)).toBeTrue();
+      expect(setValues(row)).toBeNull();
+    }
+  });
+
+  it('does not mark an unchanged invalid historical row as a user edit', () => {
+    const row = { ...draft(), actualRepetitions: 62581, original: { ...values, actualRepetitions: 62581 } };
+    expect(isSetChanged(row)).toBeFalse();
+    row.actualRepetitions = 200;
+    expect(isSetChanged(row)).toBeTrue();
+    expect(setValues(row)).not.toBeNull();
   });
 });

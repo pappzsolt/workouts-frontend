@@ -164,6 +164,7 @@ OLDAL
                             inputmode="numeric"
                             step="1"
                             min="1"
+                            [max]="limits.maxRepetitions"
                             [(ngModel)]="set.actualRepetitions"
                             (blur)="saveSetDetails(set, false)"
                           />
@@ -194,7 +195,8 @@ OLDAL
                             type="number"
                             inputmode="decimal"
                             min="0"
-                            step="0.5"
+                            [max]="limits.maxWeightKg"
+                            step="0.01"
                             [(ngModel)]="set.actualWeightKg"
                             (blur)="saveSetDetails(set, false)"
                           />
@@ -241,6 +243,7 @@ OLDAL
                             type="number"
                             inputmode="numeric"
                             min="0"
+                            [max]="limits.maxRir"
                             step="1"
                             [(ngModel)]="set.rir"
                             (blur)="saveSetDetails(set, false)"
