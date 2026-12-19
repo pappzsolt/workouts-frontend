@@ -1,12 +1,14 @@
 @if (state$ | async; as state) {
   <section
-    class="mx-auto mb-5 max-w-2xl rounded-2xl border border-surface-200 bg-surface-50 p-4 sm:p-5"
+    class="mx-auto mb-4 w-full min-w-0 rounded-2xl border border-surface-200 bg-surface-50 p-3 sm:p-5"
     aria-live="polite"
     data-testid="previous-performance"
   >
-    <h3 class="text-sm font-bold text-content-900">
-      {{ 'previousPerformance.title' | translate }}
-    </h3>
+    @if (state.status !== 'ready') {
+      <h3 class="text-sm font-bold text-content-900">
+        {{ 'previousPerformance.title' | translate }}
+      </h3>
+    }
     @switch (state.status) {
       @case ('loading') {
         <p class="mt-2 text-sm text-content-600">{{ 'previousPerformance.loading' | translate }}</p>
@@ -25,24 +27,32 @@
       }
       @case ('ready') {
         @if (state.data; as previous) {
-          <p class="mt-1 text-xs text-content-600">
+          <details open class="group">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
+              <span class="flex min-w-0 flex-col">
+                <span class="text-sm font-bold text-content-900">{{ 'previousPerformance.title' | translate }}</span>
+                <span class="mt-1 text-xs text-content-600">
             {{ previous.performedAt | date: 'yyyy.MM.dd. HH:mm' }}
-          </p>
-          <div class="mt-3 space-y-2">
+                </span>
+              </span>
+              <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-primary-700 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+          <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             @for (set of previous.sets; track $index) {
               <div
-                class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-surface-200 bg-white px-3 py-2 text-sm"
+                class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-surface-200 bg-surface-50 px-3 py-2.5 text-sm"
               >
                 <span class="text-content-600">{{
                   'previousPerformance.set' | translate: { number: set.setNumber }
                 }}</span>
-                <span class="font-semibold text-content-900"
+                <span class="font-semibold tabular-nums text-content-900"
                   >{{ set.actualWeightKg ?? '—' }} kg × {{ set.actualRepetitions ?? '—' }}
                   {{ 'userExerciseDetail.reps' | translate }}</span
                 >
               </div>
             }
           </div>
+          </details>
         }
       }
     }
