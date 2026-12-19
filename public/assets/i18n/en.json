@@ -750,7 +750,7 @@
     "epleyExplanation": "e1RM estimates the weight you could lift once. Formula: weight × (1 + repetitions / 30). For example, 120 kg × 5 repetitions = 140 kg e1RM. Statistics use 1–10 repetitions; this is an estimate, not a verified maximum.",
     "calculatorWeight": "Weight",
     "calculatorReps": "Repetitions",
-    "calculatorInvalid": "Enter a positive weight and a whole repetition count from 1 to 10.",
+    "calculatorInvalid": "Enter a weight of at least 0.01 kg and a whole repetition count from 1 to 10.",
     "scheduledPlan": "Scheduled weekly plan adherence",
     "scheduledPlanExplanation": "Grouped by scheduled week, including incomplete sets. A late set counts toward its scheduled week here; the volume table above uses the actual completion week. The current week is partial; future weeks have no completion percentage.",
     "completedPlannedSets": "Completed / planned sets",

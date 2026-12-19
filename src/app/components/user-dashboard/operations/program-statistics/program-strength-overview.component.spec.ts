@@ -108,6 +108,29 @@ describe('Powerlifting charts and Epley calculator', () => {
     }
   });
 
+  it('rejects overflow and weights below the displayed minimum', () => {
+    const component = overview();
+    component.calculatorReps = 10;
+    for (const weight of [Number.MAX_VALUE, 0.001]) {
+      component.calculatorWeight = weight;
+      expect(component.calculatedEstimate).toBeNull();
+    }
+    component.calculatorWeight = 0.01;
+    expect(component.calculatedEstimate).toBeCloseTo(0.01 * (1 + 10 / 30), 6);
+  });
+
+  it('accepts the default and fractional kilogram weights in the browser', () => {
+    TestBed.configureTestingModule({ imports: [ProgramStrengthOverviewComponent], providers: [provideTranslateService()] });
+    const fixture = TestBed.createComponent(ProgramStrengthOverviewComponent);
+    fixture.componentRef.setInput('program', program());
+    fixture.detectChanges();
+    const weight: HTMLInputElement = fixture.nativeElement.querySelector('input[min="0.01"]');
+    for (const value of ['120', '82.5', '0.01', '81.25']) {
+      weight.value = value;
+      expect(weight.validity.valid).withContext(value).toBeTrue();
+    }
+  });
+
   it('preselects only unambiguous main lift names, excluding variants', () => {
     const source = program();
     expect(defaultMainLifts(source)).toEqual([1, 2, 3]);

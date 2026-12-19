@@ -750,7 +750,7 @@
     "epleyExplanation": "Az e1RM azt becsüli, mekkora súlyt tudnál egyszer megemelni. A képlet: súly × (1 + ismétlés / 30). Például 120 kg × 5 ismétlés = 140 kg e1RM. A statisztikában 1–10 ismétlésből számolunk; ez becslés, nem igazolt maximális teljesítmény.",
     "calculatorWeight": "Súly",
     "calculatorReps": "Ismétlés",
-    "calculatorInvalid": "Adj meg pozitív súlyt és 1–10 közötti egész ismétlésszámot.",
+    "calculatorInvalid": "Adj meg legalább 0,01 kg súlyt és 1–10 közötti egész ismétlésszámot.",
     "scheduledPlan": "Ütemezett heti terv betartása",
     "scheduledPlanExplanation": "Az ütemezett hét szerint, a még nem teljesített sorozatokkal együtt. A késve elvégzett sorozat itt az eredeti ütemezéséhez számít; a fenti volumentábla a tényleges teljesítés hetét mutatja. A folyó hét részleges, jövőbeli hétre nincs teljesítési százalék.",
     "completedPlannedSets": "Teljesített / tervezett sorozatok",

@@ -30,9 +30,13 @@ export class ProgramStrengthOverviewComponent implements OnChanges {
   calculatorWeight: number | null = 120;
   calculatorReps: number | null = 5;
   get calculatedEstimate(): number | null {
-    return this.calculatorWeight !== null && Number.isFinite(this.calculatorWeight) && this.calculatorWeight > 0
-      && this.calculatorReps !== null && Number.isInteger(this.calculatorReps) && this.calculatorReps >= 1 && this.calculatorReps <= 10
-      ? (this.calculatorReps === 1 ? this.calculatorWeight : this.calculatorWeight * (1 + this.calculatorReps / 30)) : null;
+    const weight = this.calculatorWeight;
+    const reps = this.calculatorReps;
+    if (weight === null || weight < 0.01 || reps === null || !Number.isInteger(reps) || reps < 1 || reps > 10) {
+      return null;
+    }
+    const estimate = reps === 1 ? weight : weight * (1 + reps / 30);
+    return Number.isFinite(estimate) ? estimate : null;
   }
   weeks: number[] = [];
   series: LiftSeries[] = [];

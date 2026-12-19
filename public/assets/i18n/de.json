@@ -750,7 +750,7 @@
     "epleyExplanation": "e1RM schätzt das Gewicht, das du einmal heben könntest. Formel: Gewicht × (1 + Wiederholungen / 30). Beispiel: 120 kg × 5 Wiederholungen = 140 kg e1RM. Die Statistik verwendet 1–10 Wiederholungen; dies ist eine Schätzung, kein bestätigtes Maximum.",
     "calculatorWeight": "Gewicht",
     "calculatorReps": "Wiederholungen",
-    "calculatorInvalid": "Gib ein positives Gewicht und eine ganze Wiederholungszahl von 1 bis 10 ein.",
+    "calculatorInvalid": "Gib ein Gewicht von mindestens 0,01 kg und eine ganze Wiederholungszahl von 1 bis 10 ein.",
     "scheduledPlan": "Erfüllung des geplanten Wochenplans",
     "scheduledPlanExplanation": "Nach geplanter Woche, einschließlich nicht abgeschlossener Sätze. Verspätete Sätze zählen hier zur geplanten Woche; die Volumentabelle oben nutzt die tatsächliche Abschlusswoche. Die laufende Woche ist unvollständig; zukünftige Wochen haben keinen Erfüllungsprozentsatz.",
     "completedPlannedSets": "Abgeschlossene / geplante Sätze",
