@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { WORKOUT_PRESCRIPTION_LIMITS } from '../../../../models/workout-prescription-limits';
 
 import { AppInputDirective } from '../../../shared/components/form-controls/app-input.directive';
 import { AppCheckboxDirective } from '../../../shared/components/form-controls/app-check.directive';
@@ -30,6 +31,7 @@ export class ClientExerciseSetsComponent {
   @Output() readonly cancelDelete = new EventEmitter<void>();
   @Output() readonly confirmDelete = new EventEmitter<void>();
 
+  readonly limits = WORKOUT_PRESCRIPTION_LIMITS;
   readonly isChanged = isSetChanged;
   readonly isInvalid = isSetInvalid;
   readonly isFieldInvalid = isSetFieldInvalid;

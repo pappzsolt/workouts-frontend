@@ -52,7 +52,7 @@
     "targetRpe": "Geplantes RPE",
     "actualRpe": "Tatsächliches RPE",
     "rir": "RIR – verbleibende Wiederholungen",
-    "help": "Das geplante RPE gibt der Coach vor. Das tatsächliche RPE ist deine Bewertung (0–10 in halben Schritten). RIR beschreibt, wie viele weitere Wiederholungen deiner Meinung nach möglich gewesen wären (eine nicht negative ganze Zahl). Alle Felder sind optional; RPE und RIR sind unabhängig."
+    "help": "Das geplante RPE gibt der Coach vor. Das tatsächliche RPE ist deine Bewertung (0–10 in halben Schritten). RIR beschreibt, wie viele weitere Wiederholungen deiner Meinung nach möglich gewesen wären (eine ganze Zahl von 0 bis 10). Alle Felder sind optional; RPE und RIR sind unabhängig."
   },
   "language": {
     "loadError": "Die ausgewählte Sprache konnte nicht geladen werden. Bitte versuche es erneut.",
@@ -1109,11 +1109,11 @@
       "discardAndGo": "Verwerfen und weiter",
       "done": "Erledigt",
       "feedback": "Rückmeldung",
-      "setRepetitionError": "Gib eine ganze Wiederholungszahl ab 1 ein.",
-      "setRestError": "Gib ganze Sekunden ab 0 ein.",
-      "setWeightError": "Gib ein Gewicht ab 0 ein.",
+      "setRepetitionError": "Gib eine ganze Wiederholungszahl von 1 bis 200 ein.",
+      "setRestError": "Die Pausenzeit muss eine ganze Zahl zwischen 0 und 3600 Sekunden sein.",
+      "setWeightError": "Das Gewicht muss zwischen 0 und 9999,99 kg liegen, mit höchstens zwei Nachkommastellen.",
       "setRpeError": "Gib einen RPE-Wert von 0 bis 10 in 0,5er-Schritten ein.",
-      "invalidSetValues": "Prüfe die roten Zeilen: Soll-Wiederholungen sind Pflicht (mindestens 1), Gewicht und Pause dürfen nicht negativ sein, Ist-Wiederholungen mindestens 1.",
+      "invalidSetValues": "Prüfe die ungültigen Zeilen: Wiederholungen 1–200, Gewicht 0–9999,99 kg, Pause 0–3600 Sekunden, RPE 0–10. Die geplante Wiederholungszahl ist erforderlich.",
       "newProgramFor": "Neues Programm für den Kunden",
       "nextWorkout": "Nächstes Training",
       "noSets": "Keine Sätze.",
@@ -2085,5 +2085,13 @@
   "personalNavigation": {
     "openFailed": "Die Aktion war erfolgreich, aber die Seite wurde nicht geöffnet. Versuche sie erneut zu öffnen; Speichern oder Kopieren ist nicht nochmals nötig.",
     "retryOpen": "Öffnen erneut versuchen"
+  },
+  "workoutSetValidation": {
+    "repetitions": "Gib eine ganze Wiederholungszahl von 1 bis 200 ein.",
+    "weight": "Das Gewicht muss zwischen 0 und 9999,99 kg liegen, mit höchstens zwei Nachkommastellen.",
+    "rest": "Die Pausenzeit muss eine ganze Zahl zwischen 0 und 3600 Sekunden sein.",
+    "rpe": "Gib einen RPE-Wert von 0 bis 10 in halben Schritten ein.",
+    "rir": "RIR muss eine ganze Zahl zwischen 0 und 10 sein.",
+    "setNumber": "Ein neuer Satz kann nicht hinzugefügt werden: Die Satznummer hat den zulässigen Höchstwert erreicht."
   }
 }

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { actualSetValueError } from '../../../../../models/workout-set-validation';
 import { EMPTY, Observable, Subject, catchError, concatMap, defer, filter, finalize, map, of, shareReplay, take, tap, throwError } from 'rxjs';
 import { errorMessage, responseMessage } from '../../../../../models/backend-dto/common/api-response-message';
 import type { UserWorkoutDetailDto, UserWorkoutExerciseSetDto } from '../../../../../models/user-workout-exercise-detail.dto';
@@ -106,6 +107,9 @@ export class ExerciseSetSaves {
 
   saveBeforeNavigation(set: UserWorkoutExerciseSetDto): Observable<void> {
     const key = this.setKey(this.effects.context().userWorkoutId, set.id);
+    // A legacy invalid value already on the server is not an edit to resend.
+    if (actualSetValueError(set) && this.confirmedValues.get(set) === this.valuesSignature(set)
+        && this.isSettled(this.effects.context().userWorkoutId, set.id)) return of(void 0);
     const request = this.createRequest(set, false);
     const entry = this.session.pendingSetSaves.get(key);
     return request === EMPTY || !entry ? request : this.waitForLatest(key, entry);
@@ -137,6 +141,11 @@ export class ExerciseSetSaves {
     completed?: boolean,
   ): Observable<void> {
     if (!this.effects.validateInputs(`input[data-validation-set="${set.id}"]`)) return EMPTY;
+    const valueError = actualSetValueError(set);
+    if (valueError) {
+      this.effects.showError(valueError);
+      return EMPTY;
+    }
     const context = this.effects.context();
     const exercise = context.workoutExercise;
     const exerciseId = exercise?.exercise.id;

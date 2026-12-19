@@ -39,6 +39,21 @@ describe('Optional set effort fields', () => {
     request.flush({ success: true });
   });
 
+  it('rejects overflowing athlete and coach values without issuing HTTP requests', () => {
+    const athlete = TestBed.inject(UserExerciseDetailService);
+    const coach = TestBed.inject(CoachWorkspaceService);
+    const errors: string[] = [];
+    athlete.updateSetCompleted(1, 2, 3, 4, 5, true, 201, 80, null).subscribe({ error: e => errors.push(e.message) });
+    athlete.updateSetCompleted(1, 2, 3, 4, 5, true, 10, 10000, null).subscribe({ error: e => errors.push(e.message) });
+    athlete.updateSetCompleted(1, 2, 3, 4, 5, true, 10, 80, null, 8, 11).subscribe({ error: e => errors.push(e.message) });
+    coach.saveClientSet(5, { ...oldValues, targetRepetitions: 201 }).subscribe({ error: e => errors.push(e.message) });
+    coach.saveClientSet(5, { ...oldValues, restSeconds: 3601 }).subscribe({ error: e => errors.push(e.message) });
+    http.expectNone(API_ENDPOINTS.exerciseSetCompleted);
+    http.expectNone(API_ENDPOINTS.userWorkoutExerciseSetById(5));
+    expect(errors).toEqual(['workoutSetValidation.repetitions', 'workoutSetValidation.weight',
+      'workoutSetValidation.rir', 'workoutSetValidation.repetitions', 'workoutSetValidation.rest']);
+  });
+
   it('distinguishes an old request from explicit effort clearing', () => {
     const service = TestBed.inject(UserExerciseDetailService);
     service.updateSetCompleted(1, 2, 3, 4, 5, true, 10, 80, null).subscribe();

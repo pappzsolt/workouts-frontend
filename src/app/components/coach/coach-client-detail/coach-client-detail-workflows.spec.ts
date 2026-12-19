@@ -135,6 +135,21 @@ describe('Client editing workflow behavior', () => {
     expect(api.getClientWorkoutSets).toHaveBeenCalledTimes(2);
   });
 
+  it('blocks a bulk save or add when the set prescription overflows', () => {
+    const entry = component.setEditor.exerciseSets[0];
+    entry.sets[0].targetWeightKg = 10000;
+    component.setEditor.saveSets();
+    component.setEditor.addSet(entry);
+    expect(api.saveClientSet).not.toHaveBeenCalled();
+    expect(api.addClientSet).not.toHaveBeenCalled();
+    expect(component.message).toBe('coachWorkspace.client.invalidSetValues');
+    entry.sets[0].targetWeightKg = 20;
+    entry.sets[0].setNumber = 2147483647;
+    component.setEditor.addSet(entry);
+    expect(api.addClientSet).not.toHaveBeenCalled();
+    expect(component.message).toBe('workoutSetValidation.setNumber');
+  });
+
   it('reports a failed add without attempting a set save', () => {
     const added = new Subject<number>();
     api.addClientSet.and.returnValue(added);

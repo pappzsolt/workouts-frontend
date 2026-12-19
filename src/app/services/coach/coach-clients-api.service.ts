@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Observable, map } from 'rxjs';
+import { Observable, map, throwError } from 'rxjs';
+import { actualSetValueError, prescribedSetValueError } from '../../models/workout-set-validation';
 import { API_ENDPOINTS } from '../../api-endpoints';
 import type { ApiResponse } from '../../models/backend-dto/common/api-response';
 import { LanguageService } from '../shared/language.service';
@@ -55,6 +56,8 @@ export class CoachClientsApiService {
     setId: number,
     values: { targetRepetitions: number; targetWeightKg: number | null; restSeconds: number },
   ): Observable<void> {
+    const valueError = prescribedSetValueError(values);
+    if (valueError) return throwError(() => new Error(valueError));
     const body = {
       targetRepetitions: values.targetRepetitions,
       targetWeightKg: values.targetWeightKg,
@@ -90,6 +93,8 @@ export class CoachClientsApiService {
   }
 
   saveClientSet(setId: number, values: ClientSetValues, expected?: ClientSetValues): Observable<void> {
+    const valueError = prescribedSetValueError(values) ?? actualSetValueError(values);
+    if (valueError) return throwError(() => new Error(valueError));
     const body = {
       ...(expected ? { expected } : {}),
       ...(values.targetRpe !== undefined ? {

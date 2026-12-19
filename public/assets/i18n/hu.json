@@ -52,7 +52,7 @@
     "targetRpe": "Tervezett RPE",
     "actualRpe": "Tényleges RPE",
     "rir": "RIR – tartalék ismétlések",
-    "help": "A tervezett RPE az edző előírása. A tényleges RPE a saját értékelésed (0–10, félpontos lépésekben). A RIR azt jelzi, szerinted hány további ismétlés ment volna (0 vagy több, egész szám). Minden mező opcionális; az RPE és a RIR egymástól független."
+    "help": "A tervezett RPE az edző előírása. A tényleges RPE a saját értékelésed (0–10, félpontos lépésekben). A RIR azt jelzi, szerinted hány további ismétlés ment volna (0–10 közötti egész szám). Minden mező opcionális; az RPE és a RIR egymástól független."
   },
   "language": {
     "loadError": "A kiválasztott nyelv betöltése sikertelen. Próbáld újra.",
@@ -1109,11 +1109,11 @@
       "discardAndGo": "Elvetés és tovább",
       "done": "Kész",
       "feedback": "Visszajelzés",
-      "setRepetitionError": "Adj meg legalább 1 egész ismétlést.",
-      "setRestError": "Adj meg 0 vagy nagyobb egész másodpercet.",
-      "setWeightError": "Adj meg 0 vagy nagyobb súlyt.",
+      "setRepetitionError": "Az ismétlésszám 1 és 200 közötti egész szám lehet.",
+      "setRestError": "A pihenőidő 0 és 3600 másodperc közötti egész szám lehet.",
+      "setWeightError": "A súly 0 és 9999,99 kg között lehet, legfeljebb két tizedesjeggyel.",
       "setRpeError": "Adj meg 0 és 10 közötti RPE-t félpontos lépésben.",
-      "invalidSetValues": "Ellenőrizd a piros sorokat: a cél ismétlés kötelező (legalább 1), a súly és a pihenő nem lehet negatív, a tényleges ismétlés legalább 1.",
+      "invalidSetValues": "Ellenőrizd a hibás sorokat: az ismétlésszám 1–200, a súly 0–9999,99 kg, a pihenőidő 0–3600 másodperc, az RPE 0–10 lehet. A tervezett ismétlésszám kötelező.",
       "newProgramFor": "Új program neki",
       "nextWorkout": "Következő edzés",
       "noSets": "Nincs sorozat.",
@@ -2085,5 +2085,13 @@
   "personalNavigation": {
     "openFailed": "A művelet sikerült, de az oldal nem nyílt meg. Próbáld újra a megnyitást; a mentést vagy másolást nem kell megismételned.",
     "retryOpen": "Megnyitás újrapróbálása"
+  },
+  "workoutSetValidation": {
+    "repetitions": "Az ismétlésszám 1 és 200 közötti egész szám lehet.",
+    "weight": "A súly 0 és 9999,99 kg között lehet, legfeljebb két tizedesjeggyel.",
+    "rest": "A pihenőidő 0 és 3600 másodperc közötti egész szám lehet.",
+    "rpe": "Az RPE 0 és 10 között, félpontos lépésenként adható meg.",
+    "rir": "A RIR 0 és 10 közötti egész szám lehet.",
+    "setNumber": "Nem adható hozzá új sorozat: a sorozatsorszám elérte a megengedett felső határt."
   }
 }

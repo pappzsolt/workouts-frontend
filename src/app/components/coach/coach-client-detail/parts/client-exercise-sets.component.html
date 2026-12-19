@@ -46,7 +46,7 @@
               <td role="cell" class="set-index px-1 py-1 font-semibold text-content-700">{{ r + 1 }}.</td>
               <td role="cell" class="px-1 py-1">
                 <span class="set-mobile-label" aria-hidden="true">{{ fieldLabels.targetRepetitions | translate }}</span>
-                <input appInput="compact" type="number" min="1" step="1" [name]="'tr' + index + '-' + r" [(ngModel)]="row.targetRepetitions"
+                <input appInput="compact" type="number" min="1" [max]="limits.maxRepetitions" step="1" [name]="'tr' + index + '-' + r" [(ngModel)]="row.targetRepetitions"
                        [attr.aria-label]="entry.exercise.name + ' ' + (r + 1) + '. ' + ('coachWorkspace.client.targetReps' | translate)"
                        [attr.aria-invalid]="isFieldInvalid(row, 'targetRepetitions') ? 'true' : null"
                        [attr.aria-describedby]="isFieldInvalid(row, 'targetRepetitions') ? 'coach-set-targetRepetitions-' + row.id : null" />
@@ -58,7 +58,7 @@
               </td>
               <td role="cell" class="px-1 py-1">
                 <span class="set-mobile-label" aria-hidden="true">{{ fieldLabels.targetWeightKg | translate }}</span>
-                <input appInput="compact" type="number" min="0" step="0.25" [name]="'tw' + index + '-' + r" [(ngModel)]="row.targetWeightKg"
+                <input appInput="compact" type="number" min="0" [max]="limits.maxWeightKg" step="0.01" [name]="'tw' + index + '-' + r" [(ngModel)]="row.targetWeightKg"
                        [attr.aria-label]="entry.exercise.name + ' ' + (r + 1) + '. ' + ('coachWorkspace.client.targetWeight' | translate)"
                        [attr.aria-invalid]="isFieldInvalid(row, 'targetWeightKg') ? 'true' : null"
                        [attr.aria-describedby]="isFieldInvalid(row, 'targetWeightKg') ? 'coach-set-targetWeightKg-' + row.id : null" />
@@ -70,7 +70,7 @@
               </td>
               <td role="cell" class="px-1 py-1">
                 <span class="set-mobile-label" aria-hidden="true">{{ fieldLabels.restSeconds | translate }}</span>
-                <input appInput="compact" type="number" min="0" step="1" [name]="'rs' + index + '-' + r" [(ngModel)]="row.restSeconds"
+                <input appInput="compact" type="number" min="0" [max]="limits.maxRestSeconds" step="1" [name]="'rs' + index + '-' + r" [(ngModel)]="row.restSeconds"
                        [placeholder]="'' + (entry.exercise.templateRestSeconds ?? '')"
                        [attr.aria-label]="entry.exercise.name + ' ' + (r + 1) + '. ' + ('coachWorkspace.restSeconds' | translate)"
                        [attr.aria-invalid]="isFieldInvalid(row, 'restSeconds') ? 'true' : null"
@@ -83,7 +83,7 @@
               </td>
               <td role="cell" class="px-1 py-1">
                 <span class="set-mobile-label" aria-hidden="true">{{ fieldLabels.actualRepetitions | translate }}</span>
-                <input appInput="compact" type="number" min="1" step="1" [name]="'ar' + index + '-' + r" [(ngModel)]="row.actualRepetitions"
+                <input appInput="compact" type="number" min="1" [max]="limits.maxRepetitions" step="1" [name]="'ar' + index + '-' + r" [(ngModel)]="row.actualRepetitions"
                        [attr.aria-label]="entry.exercise.name + ' ' + (r + 1) + '. ' + ('coachWorkspace.client.actualReps' | translate)"
                        [attr.aria-invalid]="isFieldInvalid(row, 'actualRepetitions') ? 'true' : null"
                        [attr.aria-describedby]="isFieldInvalid(row, 'actualRepetitions') ? 'coach-set-actualRepetitions-' + row.id : null" />
@@ -95,7 +95,7 @@
               </td>
               <td role="cell" class="px-1 py-1">
                 <span class="set-mobile-label" aria-hidden="true">{{ fieldLabels.actualWeightKg | translate }}</span>
-                <input appInput="compact" type="number" min="0" step="0.25" [name]="'aw' + index + '-' + r" [(ngModel)]="row.actualWeightKg"
+                <input appInput="compact" type="number" min="0" [max]="limits.maxWeightKg" step="0.01" [name]="'aw' + index + '-' + r" [(ngModel)]="row.actualWeightKg"
                        [attr.aria-label]="entry.exercise.name + ' ' + (r + 1) + '. ' + ('coachWorkspace.client.actualWeight' | translate)"
                        [attr.aria-invalid]="isFieldInvalid(row, 'actualWeightKg') ? 'true' : null"
                        [attr.aria-describedby]="isFieldInvalid(row, 'actualWeightKg') ? 'coach-set-actualWeightKg-' + row.id : null" />

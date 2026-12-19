@@ -1,3 +1,4 @@
+import { WORKOUT_PRESCRIPTION_LIMITS } from '../../../models/workout-prescription-limits';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NEVER, Observable, Subject, concat, finalize, of, takeUntil, tap, toArray } from 'rxjs';
 import type { CoachWorkspaceService } from '../../../services/coach/coach-workspace.service';
@@ -107,7 +108,15 @@ export class ClientSetEditor {
   addSet(entry: ExerciseSets): void {
     if (this.effects.workoutMutationPending() || entry.loading || !this.exerciseSets.includes(entry)) return;
     const last = entry.sets[entry.sets.length - 1];
+    if (last && last.setNumber >= WORKOUT_PRESCRIPTION_LIMITS.maxSetNumber) {
+      this.effects.showMessage('workoutSetValidation.setNumber', 'error');
+      return;
+    }
     const prefill = last ? this.values(last) : null;
+    if (last && !prefill) {
+      this.effects.showMessage('coachWorkspace.client.invalidSetValues', 'error');
+      return;
+    }
     this.setBusy = true;
     this.workspace
       .addClientSet(entry.exercise.userWorkoutExerciseId)

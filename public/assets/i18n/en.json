@@ -52,7 +52,7 @@
     "targetRpe": "Target RPE",
     "actualRpe": "Actual RPE",
     "rir": "RIR – repetitions in reserve",
-    "help": "Target RPE is prescribed by the coach. Actual RPE is your own rating (0–10 in half-point steps). RIR is how many more repetitions you think you could have performed (a non-negative whole number). All fields are optional; RPE and RIR are independent."
+    "help": "Target RPE is prescribed by the coach. Actual RPE is your own rating (0–10 in half-point steps). RIR is how many more repetitions you think you could have performed (a whole number from 0 to 10). All fields are optional; RPE and RIR are independent."
   },
   "language": {
     "loadError": "The selected language could not be loaded. Please try again.",
@@ -1109,11 +1109,11 @@
       "discardAndGo": "Discard and continue",
       "done": "Done",
       "feedback": "Feedback",
-      "setRepetitionError": "Enter a whole number of reps, at least 1.",
-      "setRestError": "Enter a whole number of seconds, 0 or more.",
-      "setWeightError": "Enter a weight of 0 or more.",
+      "setRepetitionError": "Enter a whole number of repetitions from 1 to 200.",
+      "setRestError": "Rest duration must be a whole number from 0 to 3600 seconds.",
+      "setWeightError": "Weight must be between 0 and 9999.99 kg, with at most two decimal places.",
       "setRpeError": "Enter an RPE from 0 to 10 in increments of 0.5.",
-      "invalidSetValues": "Check the red rows: target reps are required (at least 1), weight and rest cannot be negative, actual reps at least 1.",
+      "invalidSetValues": "Check invalid rows: repetitions must be 1–200, weight 0–9999.99 kg, rest 0–3600 seconds, and RPE 0–10. Target repetitions are required.",
       "newProgramFor": "New program for them",
       "nextWorkout": "Next workout",
       "noSets": "No sets.",
@@ -2085,5 +2085,13 @@
   "personalNavigation": {
     "openFailed": "The operation succeeded, but the page did not open. Retry opening it; you do not need to save or create another copy.",
     "retryOpen": "Retry opening"
+  },
+  "workoutSetValidation": {
+    "repetitions": "Enter a whole number of repetitions from 1 to 200.",
+    "weight": "Weight must be between 0 and 9999.99 kg, with at most two decimal places.",
+    "rest": "Rest duration must be a whole number from 0 to 3600 seconds.",
+    "rpe": "Enter an RPE from 0 to 10 in half-point increments.",
+    "rir": "RIR must be a whole number from 0 to 10.",
+    "setNumber": "A new set cannot be added: the set number has reached the allowed maximum."
   }
 }
