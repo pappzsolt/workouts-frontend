@@ -29,29 +29,32 @@
         @if (state.data; as previous) {
           <details open class="group">
             <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600">
-              <span class="flex min-w-0 flex-col">
+              <span class="flex min-w-0 items-center gap-3"><svg aria-hidden="true" class="h-5 w-5 shrink-0 text-content-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2"/></svg><span class="flex min-w-0 flex-col">
                 <span class="text-sm font-bold text-content-900">{{ 'previousPerformance.title' | translate }}</span>
                 <span class="mt-1 text-xs text-content-600">
             {{ previous.performedAt | date: 'yyyy.MM.dd. HH:mm' }}
                 </span>
-              </span>
+              </span></span>
               <svg aria-hidden="true" class="h-5 w-5 shrink-0 text-primary-700 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
             </summary>
-          <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-            @for (set of previous.sets; track $index) {
-              <div
-                class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl border border-surface-200 bg-surface-50 px-3 py-2.5 text-sm"
-              >
-                <span class="text-content-600">{{
-                  'previousPerformance.set' | translate: { number: set.setNumber }
-                }}</span>
-                <span class="font-semibold tabular-nums text-content-900"
-                  >{{ set.actualWeightKg ?? '—' }} kg × {{ set.actualRepetitions ?? '—' }}
-                  {{ 'userExerciseDetail.reps' | translate }}</span
-                >
-              </div>
-            }
-          </div>
+            <table class="mt-3 w-full table-fixed border-collapse text-sm">
+              <thead class="text-xs text-content-600">
+                <tr class="border-b border-surface-200">
+                  <th scope="col" class="py-2 text-left font-medium">{{ 'userExerciseDetail.set' | translate }}</th>
+                  <th scope="col" class="py-2 text-right font-medium">{{ 'userExerciseDetail.weight' | translate }}</th>
+                  <th scope="col" class="break-words py-2 text-right font-medium">{{ 'userExerciseDetail.reps' | translate }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (set of previous.sets; track $index) {
+                  <tr class="border-b border-surface-200 last:border-b-0">
+                    <th scope="row" class="py-2.5 text-left font-normal text-content-600">{{ set.setNumber }}.</th>
+                    <td class="break-words py-2.5 text-right font-semibold tabular-nums text-content-900">{{ set.actualWeightKg ?? '—' }} kg</td>
+                    <td class="break-words py-2.5 text-right font-semibold tabular-nums text-content-900">{{ set.actualRepetitions ?? '—' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
           </details>
         }
       }
