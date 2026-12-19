@@ -44,9 +44,13 @@ describe('Previous exercise performance', () => {
       message: null,
     });
     fixture.detectChanges();
-    expect(text()).toContain('42.5 kg × 8');
-    expect(text()).toContain('0 kg × 0');
-    expect(text()).toContain('— kg × 10');
+    const rows = Array.from(fixture.nativeElement.querySelectorAll('tbody tr') as NodeListOf<HTMLTableRowElement>);
+    expect(rows.map(row => Array.from(row.cells).map(cell => cell.textContent?.trim()))).toEqual([
+      ['1.', '42.5 kg', '8'],
+      ['2.', '0 kg', '0'],
+      ['3.', '— kg', '10'],
+    ]);
+    expect(fixture.nativeElement.querySelector('details').open).toBeTrue();
     expect(text()).toContain('2026.10.20.');
     expect(fixture.nativeElement.querySelector('input')).toBeNull();
   });
