@@ -1,5 +1,14 @@
 import { returningAccount } from './onboarding-fixture';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, type Locator } from '@playwright/test';
+
+async function expectHistoryRow(history: Locator, setNumber: number, weight: string, repetitions: string) {
+  const row = history.getByRole('row').filter({
+    has: history.getByRole('rowheader', { name: `${setNumber}.`, exact: true }),
+  });
+  await expect(row).toHaveCount(1);
+  await expect(row.getByRole('cell')).toHaveText([weight, repetitions]);
+  await expect(row).toBeVisible();
+}
 
 const detailUrl = '/user/workouts/5/exercises/6?programId=7&userWorkoutId=10&programWorkoutId=20';
 async function install(page: Page, mode: 'ready' | 'empty' | 'error' = 'ready', withWorkout = false) {
@@ -115,9 +124,14 @@ test('Az előző eredmények mobilon és asztalon is láthatók, automatikus men
   await page.goto(detailUrl);
   const history = page.getByTestId('previous-performance');
   await expect(history).toContainText('Legutóbb');
-  await expect(history).toContainText('42.5 kg × 8');
-  await expect(history).toContainText('0 kg × 10');
+  await expectHistoryRow(history, 1, '42.5 kg', '8');
+  await expectHistoryRow(history, 2, '0 kg', '10');
   await expect(history).toContainText('2026.10.20.');
+  const summary = history.locator('summary');
+  await summary.click();
+  await expect(history.getByRole('table')).toBeHidden();
+  await summary.click();
+  await expectHistoryRow(history, 1, '42.5 kg', '8');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
@@ -146,7 +160,7 @@ test('Előzményhiba mellett is használható az edzés, és a lekérés újrapr
   await expect(page.getByRole('button', { name: 'KÉSZ', exact: true })).toBeEnabled();
   api.mode = 'ready';
   await history.getByRole('button', { name: 'Újrapróbálás', exact: true }).click();
-  await expect(history).toContainText('42.5 kg × 8');
+  await expectHistoryRow(history, 1, '42.5 kg', '8');
   expect(api.writes).toEqual([]);
   expect(api.unexpected).toEqual([]);
 });
